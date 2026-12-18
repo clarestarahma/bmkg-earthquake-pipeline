@@ -1,0 +1,5 @@
+INSERT INTO provinsi (name)
+VALUES (%s)
+ON CONFLICT (name)
+DO UPDATE SET name = EXCLUDED.name
+RETURNING id;
